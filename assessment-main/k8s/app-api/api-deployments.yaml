@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: exam-api-write
+  namespace: exam-app-ms
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: exam-api, role: write }
+  template:
+    metadata:
+      labels: { app: exam-api, role: write }
+    spec:
+      containers:
+      - name: api
+        image: sabbirhossain43/exam-api:latest
+        imagePullPolicy: IfNotPresent
+        ports: [{ containerPort: 8000 }]
+        envFrom:
+        - configMapRef: { name: exam-api-config }
+        env:
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: exam-db-secret
+              key: POSTGRES_PASSWORD
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: exam-api-read
+  namespace: exam-app-ms
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: exam-api, role: read }
+  template:
+    metadata:
+      labels: { app: exam-api, role: read }
+    spec:
+      containers:
+      - name: api
+        image: sabbirhossain43/exam-api:latest
+        imagePullPolicy: IfNotPresent
+        ports: [{ containerPort: 8000 }]
+        envFrom:
+        - configMapRef: { name: exam-api-config }
+        env:
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: exam-db-secret
+              key: POSTGRES_PASSWORD
+

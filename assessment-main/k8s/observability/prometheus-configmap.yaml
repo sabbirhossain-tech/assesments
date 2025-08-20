@@ -1,0 +1,20 @@
+# prometheus-configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  namespace: exam-app-ms
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 15s
+    scrape_configs:
+    - job_name: 'postgres'
+      static_configs:
+      - targets: ['exam-db-master-service:9187', 'exam-db-worker-service:9187']
+    - job_name: 'pgbouncer'
+      static_configs:
+      - targets: ['pgbouncer-service:9127']
+    - job_name: 'exam-api'
+      static_configs:
+      - targets: ['exam-write-api-service:8000', 'exam-read-api-service:8001']

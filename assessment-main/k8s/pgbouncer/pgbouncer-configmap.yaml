@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pgbouncer-config
+  namespace: exam-app-ms
+data:
+  pgbouncer.ini: |
+    [databases]
+    exam_db_master = host=exam-db-master-service port=5432 dbname=exam_db
+    exam_db_replica = host=exam-db-worker-service port=5432 dbname=exam_db
+
+    [pgbouncer]
+    pool_mode = transaction
+    max_client_conn = 1000
+    default_pool_size = 100
+    listen_port = 6432
+    listen_addr = *
+    auth_type = md5
+    auth_file = /etc/pgbouncer/userlist.txt
+    logfile = /var/log/pgbouncer/pgbouncer.log
+    pidfile = /var/run/pgbouncer/pgbouncer.pid
+    admin_users = postgres
+  userlist.txt: |
+    "postgres" "postgrespassword"
+

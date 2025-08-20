@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: exam-api-write-svc
+  namespace: exam-app-ms
+spec:
+  selector: { app: exam-api, role: write }
+  ports:
+  - port: 8000
+    targetPort: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: exam-api-read-svc
+  namespace: exam-app-ms
+spec:
+  selector: { app: exam-api, role: read }
+  ports:
+  - port: 8000
+    targetPort: 8000
+

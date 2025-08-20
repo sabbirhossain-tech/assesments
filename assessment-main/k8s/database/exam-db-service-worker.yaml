@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: exam-db-worker-service
+  namespace: exam-app-ms
+  labels:
+    app: exam-db-worker
+spec:
+  ports:
+    - port: 5432
+      targetPort: 5432
+      name: postgres
+  clusterIP: None
+  selector:
+    app: exam-db-worker
+

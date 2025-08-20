@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: exam-db-config
+  namespace: exam-app-ms
+data:
+  POSTGRES_DB: "exam_db"
+  POSTGRES_USER: "postgres"
+
